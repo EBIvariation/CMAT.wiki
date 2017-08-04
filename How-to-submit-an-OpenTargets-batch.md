@@ -1,4 +1,4 @@
-Please follow the instructions below in order to create and submit an OpenTargets batch using ClinVar data.
+Please follow the instructions below in order to create and submit an OpenTargets batch using ClinVar data. Additional diagrams and background explanations can be found in [this presentation](https://docs.google.com/presentation/d/1nai1dvtfow4RkolyITcymXAsQqEwPJ8pUPcgjLDCntM).
 
 # Preparing ClinVar data
 ClinVar XML file is converted into a JSON file. JSON strings are in Cellbase's format.
