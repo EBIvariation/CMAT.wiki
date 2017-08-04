@@ -77,7 +77,7 @@ This file contains the following columns:
 * Ontology URI
 * Ontology term label
 
-### Input for manual curation
+### Manual curation required
 This file contains the entries that require manual curation, including any trait name with no mappings. It contains the following columns:
 
 * Trait name from ClinVar
@@ -94,3 +94,31 @@ This file contains the entries that require manual curation, including any trait
   * Distance
 
 Any additional mappings made during manual curation should be added to the file containing finished mappings, for use in the evidence string generation.
+
+# Generating evidence strings
+## Installing pipeline package
+Evidence string generation is carried out using the `eva_cttv_pipeline` package in this repository. This package can be installed using `python setup.py install`, but if also developing the pipeline then `python setup.py develop` should be used. For more information, please see the README in the root of the repository.
+
+## Preparing local schema
+OpenTargets have a [JSON schema](https://github.com/opentargets/json_schema) used to validate submitted data. Validation of generated evidence strings is carried out during generation.
+
+The above `json_schema` repository is a sub-module of this EVA repository. The schema contains references to remote files, which can make the process a lot slower, so a copy of the schema is made with the references changed to point to the local schema files.
+
+This copying and modifying process is carried out at the beginning of the evidence string generation pipeline but it can be executed independently using the script `bin/check_for_local_schema.py`.
+
+## Executing
+In order to generate the evidence strings, run the following command:
+
+```bash
+python bin/main.py --out [path_to_directory_for_output] -e [path_to_trait_name_to_efo_mappings_file] -g [path_to_variant_to_gene_and_consequence_mappings] -j [path_to_clinvar_json_file]
+```
+
+This outputs multiple files, including the file of evidence strings for submitting to OpenTargets and the file of trait mappings for submitting to Zooma.
+
+# Submitting evidence strings
+The evidence string file uploaded to the [OpenTargets Google Cloud Storage](https://console.cloud.google.com/storage/browser/otar012-eva/) and should be named in the format `cttv012-[dd]-[mm]-[yyyy].json.gz` (e.g. `cttv012-12-06-2017.json.gz`).
+
+More details can be found on [OpenTargets Github wiki](https://github.com/opentargets/data-providers-docs/wiki/Data-(Evidence-Strings)-Submission-Process).
+
+# Submitting trait mappings to Zooma
+The file containing trait mappings must be uploaded to the EVA FTP. It will be placed in a folder structure like [this one](ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/2017/07/21/) and shall also be available through [the link to the latest version](ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/latest/).
