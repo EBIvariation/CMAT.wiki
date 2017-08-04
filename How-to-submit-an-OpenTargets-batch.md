@@ -52,7 +52,7 @@ python bin/clinvar_jsons/traits_to_zooma_format.py -i [path_to_clinvar_json_file
 ```
 
 # Trait mapping pipeline
-The trait mapping pipeline aims to find a term in EFO corresponding to each trait name from ClinVar.
+The trait mapping pipeline aims to find a term in EFO corresponding to each trait name from ClinVar. You can find a diagram of the whole workflow [here](https://docs.google.com/presentation/d/1nai1dvtfow4RkolyITcymXAsQqEwPJ8pUPcgjLDCntM/edit#slide=id.g24b2b34015_0_531).
 
 ## Querying Zooma
 Zooma is first queried using the trait name.
