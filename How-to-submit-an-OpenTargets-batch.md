@@ -43,7 +43,7 @@ Each ClinVar record is associated with one or more traits. When submitting the d
 
 Traits in ClinVar may specify ontological terms for the trait name, but often not to a term present in EFO. Cross-references (xrefs) to ontological terms can help in finding a good EFO term for a trait, whether an xref is in EFO itself or an xref can be used as a starting point for searching for a term in EFO later on.
 
-This submission to [Zooma](http://www.ebi.ac.uk/spot/zooma/) is of the mappings of ClinVar trait names to the ontology xrefs present in the ClinVar records.
+Within the ClinVar records are ontology xRefs that link the trait name to a controlled vocabulary. We submit these to [Zooma](http://www.ebi.ac.uk/spot/zooma/) under the evidence handle "ClinVar_xRefs".
 
 The mappings of the ClinVar trait name to the specified ontology xrefs are parsed from the ClinVar JSON file into a tsv suitable for submitting to Zooma, excluding any traits which already have mappings in Zooma from trusted data sources (EVA, Open Targets, GWAS, Uniprot).
 
