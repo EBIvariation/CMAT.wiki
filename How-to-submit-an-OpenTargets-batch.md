@@ -23,10 +23,10 @@ The columns in the tsv output file are:
 * Alternate allele
 * Strand
 * Structural variant type (calculated in script)
-* RCV ID (ID for a ClinVar record)
 * rs ID
-* sv ID
+* RCV ID (ID for a ClinVar record)
 * NCBI gene ID
+* sv ID
 * Variant type (as specified by ClinVar)
 
 This output file should be sent to Chuang-Kee from OpenTargets. They will fed it into their mapping pipeline, which consists of VEP and some internal custom software. The tsv file returned by Open Targets has the columns:
