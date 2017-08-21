@@ -47,6 +47,8 @@ Within the ClinVar records are ontology xRefs that link the trait name to a cont
 
 The mappings of the ClinVar trait name to the specified ontology xrefs are parsed from the ClinVar JSON file into a tsv suitable for submitting to Zooma, excluding any traits which already have mappings in Zooma from trusted data sources (EVA, Open Targets, GWAS, Uniprot).
 
+Once the output file is created the symbolic link in the EVA ftp is updated to point to the new file. The current version of this file on the ftp is here ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/latest/clinvar_xrefs.txt
+
 ```bash
 python bin/clinvar_jsons/traits_to_zooma_format.py -i [path_to_clinvar_json_file] -o [path_to_output_file]
 ```
