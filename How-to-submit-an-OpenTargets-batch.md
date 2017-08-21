@@ -55,7 +55,7 @@ python bin/clinvar_jsons/traits_to_zooma_format.py -i [path_to_clinvar_json_file
 
 # Trait mapping pipeline
 
-```python bin/trait_mapping.py -i [path_to_clinvar_json_file] -o [path_to_file_to_output_finished_mappings] -c [path_to_file_to_output_traits_requiring_curation]```
+```python bin/trait_mapping.py -i [path_to_clinvar_json_file] -o [path_to_file_to_output_finished_mappings.tsv] -c [path_to_file_to_output_traits_requiring_curation.tsv]```
 
 The trait mapping pipeline aims to find a term in EFO corresponding to each trait name from ClinVar. You can find a diagram of the whole workflow [here](https://docs.google.com/presentation/d/1nai1dvtfow4RkolyITcymXAsQqEwPJ8pUPcgjLDCntM/edit#slide=id.g24b2b34015_0_531).
 
