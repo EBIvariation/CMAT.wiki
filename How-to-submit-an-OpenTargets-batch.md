@@ -115,7 +115,7 @@ This copying and modifying process is carried out at the beginning of the eviden
 In order to generate the evidence strings, run the following command:
 
 ```bash
-python bin/main.py --out [path_to_directory_for_output] -e [path_to_trait_name_to_efo_mappings_file] -g [path_to_variant_to_gene_and_consequence_mappings] -j [path_to_clinvar_json_file]
+python bin/evidence_string_generation.py --out [path_to_directory_for_output] -e [path_to_trait_name_to_efo_mappings_file] -g [path_to_variant_to_gene_and_consequence_mappings] -j [path_to_clinvar_json_file]
 ```
 
 This outputs multiple files, including the file of evidence strings for submitting to OpenTargets and the file of trait mappings for submitting to Zooma.
