@@ -118,12 +118,12 @@ In order to generate the evidence strings, run the following command:
 python bin/evidence_string_generation.py --out [path_to_directory_for_output] -e [path_to_trait_name_to_efo_mappings_file] -g [path_to_variant_to_gene_and_consequence_mappings] -j [path_to_clinvar_json_file]
 ```
 
-This outputs multiple files, including the file of evidence strings for submitting to OpenTargets and the file of trait mappings for submitting to Zooma.
+This outputs multiple files, including the file of evidence strings (evidence_strings.json) for submitting to OpenTargets and the file of trait mappings for submitting to Zooma (eva_clinvar.txt).
 
 # Submitting evidence strings
-The evidence string file uploaded to the [OpenTargets Google Cloud Storage](https://console.cloud.google.com/storage/browser/otar012-eva/) and should be named in the format `cttv012-[dd]-[mm]-[yyyy].json.gz` (e.g. `cttv012-12-06-2017.json.gz`).
+The evidence string file (evidence_strings.json) should be uploaded to the [OpenTargets Google Cloud Storage](https://console.cloud.google.com/storage/browser/otar012-eva/) and be named in the format `cttv012-[dd]-[mm]-[yyyy].json.gz` (e.g. `cttv012-12-06-2017.json.gz`).
 
 More details can be found on [OpenTargets Github wiki](https://github.com/opentargets/data-providers-docs/wiki/Data-(Evidence-Strings)-Submission-Process).
 
 # Submitting trait mappings to Zooma
-The file containing trait mappings must be uploaded to the EVA FTP. It will be placed in a folder structure like [this one](ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/2017/07/21/) and shall also be available through [the link to the latest version](ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/latest/).
+The file containing trait mappings (eva_clinvar.txt) must be uploaded to the EVA FTP. It will be placed in a folder structure like [this one](ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/2017/07/21/) and shall also be available through [the link to the latest version](ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/latest/).
