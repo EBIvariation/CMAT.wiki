@@ -1,8 +1,15 @@
 Please follow the instructions below in order to create and submit an OpenTargets batch using ClinVar data. Additional diagrams and background explanations can be found in [this presentation](https://docs.google.com/presentation/d/1nai1dvtfow4RkolyITcymXAsQqEwPJ8pUPcgjLDCntM).
 
 # Preparing ClinVar data
-ClinVar XML file is converted into a JSON file. JSON strings are in Cellbase's format.
-This JSON file is then filtered, excluding records without an allowed clinical significance.
+## Transforming Clinvar XML to JSON
+We can find the Clinvar release associated to an Ensembl release in its [variant sources page](http://www.ensembl.org/info/genome/variation/sources_documentation.html). The Clinvar XML can be downloaded from their [FTP archive](ftp://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/archive). 
+
+If this Clinvar schema version is not included in the Java clinvar parser model package (TODO: link to that package once is merged into the main repository), we have to generate the Jaxb binding classes to be able to parse the XML page. 
+
+TODO: complete these instructions
+
+## Filter Clinvar Json file
+Clinvar JSON file is then filtered, excluding records without an allowed clinical significance.
 
 ```bash
 python bin/clinvar_jsons/extract_pathogenic_and_likely_pathogenic_variants.py -i [path_to_input_json_file] -o [path_to_output_file]
