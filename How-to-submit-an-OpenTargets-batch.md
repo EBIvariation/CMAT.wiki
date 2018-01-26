@@ -4,9 +4,17 @@ Please follow the instructions below in order to create and submit an OpenTarget
 ## Transforming Clinvar XML to JSON
 We can find the Clinvar release associated to an Ensembl release in its [variant sources page](http://www.ensembl.org/info/genome/variation/sources_documentation.html). The Clinvar XML can be downloaded from their [FTP archive](ftp://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/archive). 
 
-If this Clinvar schema version is not included in the Java clinvar parser model package (TODO: link to that package once is merged into the main repository), we have to generate the Jaxb binding classes to be able to parse the XML page. 
+If this Clinvar schema version is not included in the Java clinvar parser model package (TODO: link to that package once is merged into the main repository), we have to generate the Jaxb binding classes to be able to parse the XML page. We can do it running the python update_clinvar_schema.py script(TODO: link once the script is merged). In the repository root directory, run this command (using a python 3 interpreter):
 
-TODO: complete these instructions
+`python bin/update_clinvar_schema.py -i [path_to_clinvar_xml_gz_file] -j clinvar-xml-parser/src/main/java`
+
+A new package with Java code should have been generated in the directory _clinvar-xml-parser/src/main/java/uk/ac/ebi/eva/clinvar/model_. A Pull Request to merge this code into the main repository should be created, including a new test in _ApplicationTest.java_.
+
+Once the new model binding classes have been generated, and the java parser has been built (TODO: link to README.md) we can transform the Clinvar XML file running this command:
+
+`java -jar [path_to_parser_jar_file_containing_dependencies] -i [path_to_clinvar_xml_gz_file] -v [clinvar_schema_version] -o [output_directory]`
+
+A file named _clinvar.json.gz_ will be created in the output directory.
 
 ## Filter Clinvar Json file
 Clinvar JSON file is then filtered, excluding records without an allowed clinical significance.
