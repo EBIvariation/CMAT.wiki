@@ -1,22 +1,26 @@
 Please follow the instructions below in order to create and submit an OpenTargets batch using ClinVar data. Additional diagrams and background explanations can be found in [this presentation](https://docs.google.com/presentation/d/1nai1dvtfow4RkolyITcymXAsQqEwPJ8pUPcgjLDCntM).
 
 # Preparing ClinVar data
-## Transforming Clinvar XML to JSON
-We can find the Clinvar release associated to an Ensembl release in its [variant sources page](http://www.ensembl.org/info/genome/variation/sources_documentation.html). The Clinvar XML can be downloaded from their [FTP archive](ftp://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/archive). 
+## Transforming ClinVar XML to JSON
+We can find the ClinVar release associated to an Ensembl release in its [sources page](http://www.ensembl.org/info/genome/variation/sources_documentation.html). The Clinvar XML can be downloaded from their [FTP archive](ftp://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/archive). 
 
-If this Clinvar schema version is not included in the Java clinvar parser model package (TODO: link to that package once is merged into the main repository), we have to generate the Jaxb binding classes to be able to parse the XML page. We can do it running the python update_clinvar_schema.py script(TODO: link once the script is merged). In the repository root directory, run this command (using a python 3 interpreter):
+If this ClinVar schema version is not supported by the ClinVar XML parser, we have to generate the JAXB binding classes to be able to parse the XML. We can do it running the following command:
 
-`python bin/update_clinvar_schema.py -i [path_to_clinvar_xml_gz_file] -j clinvar-xml-parser/src/main/java`
+```bash
+python bin/update_clinvar_schema.py -i [path_to_clinvar_xml_gz_file] -j clinvar-xml-parser/src/main/java
+```
 
-A new package with Java code should have been generated in the directory _clinvar-xml-parser/src/main/java/uk/ac/ebi/eva/clinvar/model_. A Pull Request to merge this code into the main repository should be created, including a new test in _ApplicationTest.java_.
+A new Java package should have been generated in the directory _clinvar-xml-parser/src/main/java/uk/ac/ebi/eva/clinvar/model_. A Pull Request to merge this code into the main repository should be created, including a new test in _ApplicationTest.java_.
 
-Once the new model binding classes have been generated, and the java parser has been built (TODO: link to README.md) we can transform the Clinvar XML file running this command:
+Once the new model binding classes have been generated, and the java parser has been built (TODO: link to README.md) we can transform the ClinVar XML file running this command:
 
-`java -jar [path_to_parser_jar_file_containing_dependencies] -i [path_to_clinvar_xml_gz_file] -v [clinvar_schema_version] -o [output_directory]`
+```bash
+java -jar [path_to_parser_jar_file_containing_dependencies] -i [path_to_clinvar_xml_gz_file] -v [clinvar_schema_version] -o [output_directory]
+```
 
 A file named _clinvar.json.gz_ will be created in the output directory.
 
-## Filter Clinvar Json file
+## Filter Clinvar JSON file
 Clinvar JSON file is then filtered, excluding records without an allowed clinical significance.
 
 ```bash
@@ -70,7 +74,9 @@ python bin/clinvar_jsons/traits_to_zooma_format.py -i [path_to_clinvar_json_file
 
 # Trait mapping pipeline
 
-```python bin/trait_mapping.py -i [path_to_clinvar_json_file] -o [path_to_file_to_output_finished_mappings.tsv] -c [path_to_file_to_output_traits_requiring_curation.tsv]```
+```bash
+python bin/trait_mapping.py -i [path_to_clinvar_json_file] -o [path_to_file_to_output_finished_mappings.tsv] -c [path_to_file_to_output_traits_requiring_curation.tsv]
+```
 
 The trait mapping pipeline aims to find a term in EFO corresponding to each trait name from ClinVar. You can find a diagram of the whole workflow [here](https://docs.google.com/presentation/d/1nai1dvtfow4RkolyITcymXAsQqEwPJ8pUPcgjLDCntM/edit#slide=id.g24b2b34015_0_531).
 
