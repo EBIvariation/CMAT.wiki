@@ -119,7 +119,37 @@ This file contains the entries that require manual curation, including any trait
   * Confidence
   * Distance
 
-Any additional mappings made during manual curation should be added to the file containing finished mappings, for use in the evidence string generation.
+# Manual curation
+Trait mappings to be curated must be split in 3 groups:
+
+* 10 or more occurrences: We aim to have 100% coverage of these
+* 2-9 occurrences
+* 1 occurrence
+
+## Assessing existing mapping quality
+Good mappings must be eyeballed to ensure they are actually good. Alternative mappings for medium or low quality mappings can be searched for using OLS.
+
+The criteria to manually evaluate mapping quality is:
+
+* Exact string for string matches are _good_
+* Slight modifications are _good_ e.g. IRAK4 DEFICIENCY -> Immunodeficiency due to interleukin-1  receptor-associated kinase-4 deficiency
+* Subtype to parent are _good_ e.g ACHROMATOPSIA 3 -> Achromatopsia
+* Parent to subtype are _bad_ e.g. HEMOCHROMATOSIS -> Hemochromatosis type 3
+Familial / congenital represented on only one half are _bad_ e.g. Familial renal glycosuria -> Renal glycosuria 
+* Susceptibility on only one half is _bad_ e.g Alcohol dependence, susceptibility to -> alcohol dependence
+* Early / late onset on only one half is _bad_ e.g. Alzheimer disease, early-onset -> Alzheimer's disease
+* Anything that is not an ontological term is bad
+
+## Unmapped trait names
+Trait names that haven't been mapped against any ontology term can be searched for using OLS. mappings for medium or low quality mappings can be searched using OLS.
+
+## Putting together a file with finished mappings after curation
+The following mappings must be written to a single file to be used as input for the evidence string generation:
+
+* Mappings generated automatically by the trait mapping pipeline and already considered "finished"
+* Eyeballed good quality mappings
+* Manually curated medium and low quality mappings
+* New mappings for previously unmapped traits
 
 # Generating evidence strings
 ## Installing pipeline package
