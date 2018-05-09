@@ -2,7 +2,7 @@ Please follow the instructions below in order to create and submit an OpenTarget
 
 # Preparing ClinVar data
 ## Transforming ClinVar XML to JSON
-We can find the ClinVar release associated to an Ensembl release in its [sources page](http://www.ensembl.org/info/genome/variation/sources_documentation.html). The Clinvar XML can be downloaded from their [FTP archive](ftp://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/archive). 
+We can find the ClinVar release associated to an Ensembl release in its [sources page](http://www.ensembl.org/info/genome/variation/sources_documentation.html). The Clinvar XML can be downloaded from their [FTP archive](ftp://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/). 
 
 If this ClinVar schema version is not supported by the ClinVar XML parser, we have to generate the JAXB binding classes to be able to parse the XML. We can do it running the following command:
 
