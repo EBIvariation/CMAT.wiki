@@ -10,10 +10,14 @@ mkdir clinvar gene_mapping trait_mapping evidence_strings
 ```
 
 # Preparing ClinVar data
-## Transforming ClinVar XML to JSON
-We can find the ClinVar release associated to an Ensembl release in its [sources page](http://www.ensembl.org/info/genome/variation/species/sources_documentation.html). The Clinvar XML can be downloaded from their [FTP archive](ftp://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/). 
+We can find the ClinVar release associated to an Ensembl release in its [sources page](http://www.ensembl.org/info/genome/variation/species/sources_documentation.html).
 
-If this ClinVar schema version is not supported by the ClinVar XML parser, we have to generate the JAXB binding classes to be able to parse the XML. We can do it running the following command:
+Two files need to be downloaded from the ClinVar FTP into the _clinvar_ subfolder:
+* Full release XML: ftp://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/
+* Variant summary: ftp://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/archive/
+
+## Transforming ClinVar XML to JSON
+The ClinVar XML schema version can be obtained by inspecting the XML file header. If this version is not supported by the ClinVar XML parser, we have to generate the JAXB binding classes to be able to parse the XML. We can do it running the following command:
 
 ```bash
 python bin/update_clinvar_schema.py -i [path_to_batch_root_folder]/clinvar/ClinVarFullRelease_[yyyy]-[mm].xml.gz -j clinvar-xml-parser/src/main/java
@@ -21,13 +25,11 @@ python bin/update_clinvar_schema.py -i [path_to_batch_root_folder]/clinvar/ClinV
 
 A new Java package should have been generated in the directory _clinvar-xml-parser/src/main/java/uk/ac/ebi/eva/clinvar/model_. A Pull Request to merge this code into the main repository should be created, including a new test in _ApplicationTest.java_.
 
-Once the new model binding classes have been generated, and the java parser has been built (see [README](https://github.com/EBIvariation/eva-cttv-pipeline/blob/master/README.md#building-java-clinvar-parser)) we can transform the ClinVar XML file running this command:
+Once the new model binding classes have been generated, and the java parser has been built (see [README](https://github.com/EBIvariation/eva-cttv-pipeline/blob/master/README.md#building-java-clinvar-parser)) we can transform the ClinVar XML file running the command below. Please note that if the schema version listed in the header is _clinvar_public_1.53.xsd_, then the argument must be set to 53.
 
 ```bash
 java -jar [path_to_parser_jar_file_containing_dependencies] -i [path_to_batch_root_folder]/clinvar/ClinVarFullRelease_[yyyy]-[mm].xml.gz -v [clinvar_schema_version] -o [path_to_batch_root_folder]/clinvar
 ```
-
-The ClinVar schema version can be obtained by inspecting the XML file header. For instance, if the XSD file listed in the header is _clinvar_public_1.53.xsd_, then the ClinVar schema version will be 53.
 
 A file named _clinvar.json.gz_ will be created in the output directory.
 
@@ -42,7 +44,7 @@ python bin/clinvar_jsons/extract_pathogenic_and_likely_pathogenic_variants.py -i
 A file containing coordinate, allele, variant type and ID information needs to be given to OpenTargets so they can map the ClinVar records to an affected gene and consequence type.
 
 ```bash
-python bin/gene_mapping/gene_map_coords.py -i [path_to_clinvar_variant_summary_file] -o [path_to_output_file]
+python bin/gene_mapping/gene_map_coords.py -i [path_to_batch_root_folder]/clinvar/variant_summary_[yyyy]-[mm].txt.gz -o [path_to_batch_root_folder]/clinvar/clinvar_[yyyy]-[mm]_coords.tsv.gz
 ```
 
 The columns in the tsv output file are:
@@ -59,7 +61,7 @@ The columns in the tsv output file are:
 * sv ID
 * Variant type (as specified by ClinVar)
 
-This output file should be sent to Chuang-Kee from OpenTargets. They will fed it into their mapping pipeline, which consists of VEP and some internal custom software. The tsv file returned by Open Targets has the columns:
+This output file must be sent to OpenTargets. They will fed it into their mapping pipeline, which consists of VEP and some internal custom software. The tsv file returned by OpenTargets has the columns:
 
 * Variant (rs ID, sv ID, coordinate and alleles, or RCV)
 * na (unused)
@@ -80,13 +82,13 @@ The mappings of the ClinVar trait name to the specified ontology xrefs are parse
 Once the output file is created the symbolic link in the EVA ftp is updated to point to the new file. The current version of this file on the ftp is here ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/latest/clinvar_xrefs.txt
 
 ```bash
-python bin/clinvar_jsons/traits_to_zooma_format.py -i [path_to_clinvar_json_file] -o [path_to_output_file]
+python bin/clinvar_jsons/traits_to_zooma_format.py -i [path_to_batch_root_folder]/clinvar/clinvar.filtered.json.gz -o [path_to_output_file]
 ```
 
 # Trait mapping pipeline
 
 ```bash
-python bin/trait_mapping.py -i [path_to_clinvar_json_file] -o [path_to_file_to_output_automated_trait_mappings.tsv] -c [path_to_file_to_output_traits_requiring_curation.tsv]
+python bin/trait_mapping.py -i [path_to_batch_root_folder]/clinvar/clinvar.filtered.json.gz -o [path_to_batch_root_folder]/trait_mapping/automated_trait_mappings.tsv -c [path_to_batch_root_folder]/trait_mapping/traits_requiring_curation.tsv
 ```
 
 The trait mapping pipeline aims to find a term in EFO corresponding to each trait name from ClinVar. You can find a diagram of the whole workflow [here](https://docs.google.com/presentation/d/1nai1dvtfow4RkolyITcymXAsQqEwPJ8pUPcgjLDCntM/edit#slide=id.g24b2b34015_0_531).
@@ -136,6 +138,8 @@ Trait mappings to be curated must be split in 3 groups:
 * 10 or more occurrences: We aim to have 100% coverage of these
 * 2-9 occurrences
 * 1 occurrence
+
+Curated mapping should be stored in a file named _finished_mappings_curation.tsv_.
 
 ## Assessing existing mapping quality
 Good mappings must be eyeballed to ensure they are actually good. Alternative mappings for medium or low quality mappings can be searched for using OLS.
