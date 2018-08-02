@@ -79,7 +79,7 @@ Within the ClinVar records are ontology xRefs that link the trait name to a cont
 
 The mappings of the ClinVar trait name to the specified ontology xrefs are parsed from the ClinVar JSON file into a tsv suitable for submitting to Zooma, excluding any traits which already have mappings in Zooma from trusted data sources (EVA, Open Targets, GWAS, Uniprot).
 
-Once the output file is created the symbolic link in the EVA ftp is updated to point to the new file. The current version of this file on the ftp is here ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/latest/clinvar_xrefs.txt
+Once the output file is created the symbolic link in the EVA FTP is updated to point to the new file. The current version of this file on the FTP can be found in ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/latest/clinvar_xrefs.txt
 
 ```bash
 python bin/clinvar_jsons/traits_to_zooma_format.py -i [path_to_batch_root_folder]/clinvar/clinvar.filtered.json.gz -o [path_to_output_file]
@@ -166,6 +166,8 @@ The following mappings must be written to a single file to be used as input for 
 * Manually curated medium and low quality mappings
 * New mappings for previously unmapped traits
 
+The resulting file must be named _trait_names_to_ontology_mappings.tsv_.
+
 # Generating evidence strings
 ## Installing pipeline package
 Evidence string generation is carried out using the `eva_cttv_pipeline` package in this repository. This package can be installed using `python setup.py install`, but if also developing the pipeline then `python setup.py develop` should be used. For more information, please see the README in the root of the repository.
@@ -181,7 +183,7 @@ This copying and modifying process is carried out at the beginning of the eviden
 In order to generate the evidence strings, run the following command:
 
 ```bash
-python bin/evidence_string_generation.py --out [path_to_directory_for_output] -e [path_to_trait_name_to_efo_mappings_file] -g [path_to_variant_to_gene_and_consequence_mappings] -j [path_to_clinvar_json_file]
+python bin/evidence_string_generation.py --out [path_to_batch_root_folder]/evidence_strings/ -e [path_to_batch_root_folder]/trait_mapping/trait_names_to_ontology_mappings.tsv -g [path_to_batch_root_folder]/gene_mapping/clinvar_[yyyy]-[mm]_coords.out -j [path_to_batch_root_folder]/clinvar/clinvar.filtered.json.gz
 ```
 
 This outputs multiple files, including the file of evidence strings (evidence_strings.json) for submitting to OpenTargets and the file of trait mappings for submitting to Zooma (eva_clinvar.txt).
