@@ -1,5 +1,14 @@
 Please follow the instructions below in order to create and submit an OpenTargets batch using ClinVar data. Additional diagrams and background explanations can be found in [this presentation](https://docs.google.com/presentation/d/1nai1dvtfow4RkolyITcymXAsQqEwPJ8pUPcgjLDCntM).
 
+# Preparing batch processing folder
+Given the year and month the batch is to be released on, run the following command to create the appropriate folders:
+
+```bash
+mkdir batch-[yyyy]-[mm] # referred to as 'batch root folder' in next steps
+cd batch-[yyyy]-[mm]
+mkdir clinvar gene_mapping trait_mapping evidence_strings
+```
+
 # Preparing ClinVar data
 ## Transforming ClinVar XML to JSON
 We can find the ClinVar release associated to an Ensembl release in its [sources page](http://www.ensembl.org/info/genome/variation/species/sources_documentation.html). The Clinvar XML can be downloaded from their [FTP archive](ftp://ftp.ncbi.nlm.nih.gov/pub/clinvar/xml/). 
@@ -7,16 +16,18 @@ We can find the ClinVar release associated to an Ensembl release in its [sources
 If this ClinVar schema version is not supported by the ClinVar XML parser, we have to generate the JAXB binding classes to be able to parse the XML. We can do it running the following command:
 
 ```bash
-python bin/update_clinvar_schema.py -i [path_to_clinvar_xml_gz_file] -j clinvar-xml-parser/src/main/java
+python bin/update_clinvar_schema.py -i [path_to_batch_root_folder]/clinvar/ClinVarFullRelease_[yyyy]-[mm].xml.gz -j clinvar-xml-parser/src/main/java
 ```
 
 A new Java package should have been generated in the directory _clinvar-xml-parser/src/main/java/uk/ac/ebi/eva/clinvar/model_. A Pull Request to merge this code into the main repository should be created, including a new test in _ApplicationTest.java_.
 
-Once the new model binding classes have been generated, and the java parser has been built (TODO: link to README.md) we can transform the ClinVar XML file running this command:
+Once the new model binding classes have been generated, and the java parser has been built (see [README](https://github.com/EBIvariation/eva-cttv-pipeline/blob/master/README.md#building-java-clinvar-parser)) we can transform the ClinVar XML file running this command:
 
 ```bash
-java -jar [path_to_parser_jar_file_containing_dependencies] -i [path_to_clinvar_xml_gz_file] -v [clinvar_schema_version] -o [output_directory]
+java -jar [path_to_parser_jar_file_containing_dependencies] -i [path_to_batch_root_folder]/clinvar/ClinVarFullRelease_[yyyy]-[mm].xml.gz -v [clinvar_schema_version] -o [path_to_batch_root_folder]/clinvar
 ```
+
+The ClinVar schema version can be obtained by inspecting the XML file header. For instance, if the XSD file listed in the header is _clinvar_public_1.53.xsd_, then the ClinVar schema version will be 53.
 
 A file named _clinvar.json.gz_ will be created in the output directory.
 
@@ -24,7 +35,7 @@ A file named _clinvar.json.gz_ will be created in the output directory.
 Clinvar JSON file is then filtered, excluding records without an allowed clinical significance.
 
 ```bash
-python bin/clinvar_jsons/extract_pathogenic_and_likely_pathogenic_variants.py -i [path_to_input_json_file] -o [path_to_output_file]
+python bin/clinvar_jsons/extract_pathogenic_and_likely_pathogenic_variants.py -i [path_to_batch_root_folder]/clinvar/clinvar.json.gz -o [path_to_batch_root_folder]/clinvar/clinvar.filtered.json.gz
 ```
 
 # Gene and consequence type mappings
