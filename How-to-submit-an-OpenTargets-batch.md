@@ -110,14 +110,14 @@ Zooma is first queried using the trait name.
 The output consists of 2 files.
 
 ### Automated trait mappings
-This file contains the following columns:
+The file _automated_trait_mappings.tsv_ contains the following columns:
 
 * Trait name from ClinVar
 * Ontology URI
 * Ontology term label
 
 ### Manual curation required
-This file contains the entries that require manual curation, including any trait name with no mappings. It contains the following columns:
+The file _traits_requiring_curation.tsv_ contains the entries that require manual curation, including any trait name with no mappings. It contains the following columns:
 
 * Trait name from ClinVar
 * Frequency of this trait in ClinVar
@@ -139,10 +139,11 @@ Trait mappings to be curated must be split in 3 groups:
 * 2-9 occurrences
 * 1 occurrence
 
-Curated mapping should be stored in a file named _finished_mappings_curation.tsv_.
+To do this manually it helps to open an excel sheet like this one [_traits_requiring_curation_](https://docs.google.com/spreadsheets/d/1ghb7VB6AHMfYKGbIT4L894H9TsPlel7ujWLPUHkPMY4/edit#gid=1707979701) and sort the mappings by frequency. Follow the steps below for assessing the mapping quality of as many traits as possible with frequency greater than 2.
+All curated mappings should be stored in a file named _finished_mappings_curation.tsv_.
 
 ## Assessing existing mapping quality
-Good mappings must be eyeballed to ensure they are actually good. Alternative mappings for medium or low quality mappings can be searched for using OLS.
+Good mappings must be eyeballed to ensure they are actually good. Alternative mappings for medium or low quality mappings can be searched for using OLS. If a mapping cant be found in EFO, look for a mapping to a HP or ORDO trait name. Most HP and ORDO terms will also be in EFO but there are some that arent. These can be imported to EFO using the Webulous submission service. 
 
 The criteria to manually evaluate mapping quality is:
 
@@ -153,20 +154,24 @@ The criteria to manually evaluate mapping quality is:
 Familial / congenital represented on only one half are _bad_ e.g. Familial renal glycosuria -> Renal glycosuria 
 * Susceptibility on only one half is _bad_ e.g Alcohol dependence, susceptibility to -> alcohol dependence
 * Early / late onset on only one half is _bad_ e.g. Alzheimer disease, early-onset -> Alzheimer's disease
-* Anything that is not an ontological term is bad
 
 ## Unmapped trait names
-Trait names that haven't been mapped against any ontology term can be searched for using OLS. mappings for medium or low quality mappings can be searched using OLS.
+Trait names that haven't been automatically mapped against any ontology term can also be searched for using OLS. If a mapping cant be found in EFO, look for a mapping to a HP or ORDO trait name. If these are not already in EFO they should be imported to EFO using the Webulous submission service. 
 
 ## Putting together a file with finished mappings after curation
 The following mappings must be written to a single file to be used as input for the evidence string generation:
 
-* Mappings generated automatically by the trait mapping pipeline and already considered "finished"
-* Eyeballed good quality mappings
-* Manually curated medium and low quality mappings
-* New mappings for previously unmapped traits
+* Mappings generated automatically by the trait mapping pipeline and already considered "finished" (_automated_trait_mappings.tsv_)
+* Eyeballed good quality mappings (_finished_mappings_curation.tsv_)
+* Manually curated medium and low quality mappings (_finished_mappings_curation.tsv_)
+* New mappings for previously unmapped traits (_finished_mappings_curation.tsv_)
 
 The resulting file must be named _trait_names_to_ontology_mappings.tsv_.
+
+## Adding novel trait names to EFO
+Traits remaining unmapped or poorly mapped can be submitted to EFO if a suitable parent term is available. Any new terms added will be picked up by Zooma in the next iteration of the trait mapping pipeline.
+Novel traits can be submitted to EFO using the [Webulous templates](https://www.ebi.ac.uk/efo/webulous/) **Add EFO disease** and **Import HP term**. Open a new google spreadsheet and connect with the server using the Webulous Add-on. 
+Open a new git issue with EFO to review and import these novel trait names e.g. [https://github.com/EBISPOT/efo/issues/223](https://github.com/EBISPOT/efo/issues/223)
 
 # Generating evidence strings
 ## Installing pipeline package
