@@ -44,7 +44,7 @@ python bin/clinvar_jsons/extract_pathogenic_and_likely_pathogenic_variants.py -i
 A file containing coordinate, allele, variant type and ID information needs to be given to OpenTargets so they can map the ClinVar records to an affected gene and consequence type.
 
 ```bash
-python bin/gene_mapping/gene_map_coords.py -i [path_to_batch_root_folder]/clinvar/variant_summary_[yyyy]-[mm].txt.gz -o [path_to_batch_root_folder]/clinvar/clinvar_[yyyy]-[mm]_coords.tsv.gz
+python bin/gene_mapping/gene_map_coords.py -i [path_to_batch_root_folder]/clinvar/variant_summary_[yyyy]-[mm].txt.gz -o [path_to_batch_root_folder]/gene_mapping/clinvar_[yyyy]-[mm]_coords.tsv.gz
 ```
 
 The columns in the tsv output file are:
