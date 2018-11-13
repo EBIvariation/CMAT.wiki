@@ -188,7 +188,7 @@ More details can be found on [OpenTargets Github wiki](https://github.com/openta
 ## Trait mappings
 The file containing trait mappings (eva_clinvar.txt) must be uploaded to the EVA FTP. It will be placed in a folder structure like [this one](ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/2017/07/21/) and shall also be available through [the link to the latest version](ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/latest/).
 
-# ClinVar xrefs
+## ClinVar xrefs
 Each ClinVar record is associated with one or more traits. When submitting the data to OpenTargets, the trait needs to be specified as an ontological term present in [the Experimental Factor Ontology (EFO)](http://www.ebi.ac.uk/efo/).
 
 Traits in ClinVar may specify ontological terms for the trait name, but often not to a term present in EFO. Cross-references (xrefs) to ontological terms can help in finding a good EFO term for a trait, whether an xref is in EFO itself or an xref can be used as a starting point for searching for a term in EFO later on.
