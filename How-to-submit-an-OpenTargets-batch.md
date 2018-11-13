@@ -70,21 +70,6 @@ This output file must be sent to OpenTargets. They will fed it into their mappin
 * Functional consequence
 * na (unused)
 
-# Submitting xrefs from ClinVar to Zooma
-Each ClinVar record is associated with one or more traits. When submitting the data to OpenTargets, the trait needs to be specified as an ontological term present in [the Experimental Factor Ontology (EFO)](http://www.ebi.ac.uk/efo/).
-
-Traits in ClinVar may specify ontological terms for the trait name, but often not to a term present in EFO. Cross-references (xrefs) to ontological terms can help in finding a good EFO term for a trait, whether an xref is in EFO itself or an xref can be used as a starting point for searching for a term in EFO later on.
-
-Within the ClinVar records are ontology xRefs that link the trait name to a controlled vocabulary. We submit these to [Zooma](http://www.ebi.ac.uk/spot/zooma/) under the evidence handle "ClinVar_xRefs".
-
-The mappings of the ClinVar trait name to the specified ontology xrefs are parsed from the ClinVar JSON file into a tsv suitable for submitting to Zooma, excluding any traits which already have mappings in Zooma from trusted data sources (EVA, Open Targets, GWAS, Uniprot).
-
-Once the output file is created the symbolic link in the EVA FTP is updated to point to the new file. The current version of this file on the FTP can be found in ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/latest/clinvar_xrefs.txt
-
-```bash
-python bin/clinvar_jsons/traits_to_zooma_format.py -i [path_to_batch_root_folder]/clinvar/clinvar.filtered.json.gz -o [path_to_output_file]
-```
-
 # Trait mapping pipeline
 
 ```bash
@@ -198,5 +183,22 @@ The evidence string file (evidence_strings.json) should be uploaded to the [Open
 
 More details can be found on [OpenTargets Github wiki](https://github.com/opentargets/data-providers-docs/wiki/Data-(Evidence-Strings)-Submission-Process).
 
-# Submitting trait mappings to Zooma
+# Submitting feedback to Zooma
+
+## Trait mappings
 The file containing trait mappings (eva_clinvar.txt) must be uploaded to the EVA FTP. It will be placed in a folder structure like [this one](ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/2017/07/21/) and shall also be available through [the link to the latest version](ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/latest/).
+
+# ClinVar xrefs
+Each ClinVar record is associated with one or more traits. When submitting the data to OpenTargets, the trait needs to be specified as an ontological term present in [the Experimental Factor Ontology (EFO)](http://www.ebi.ac.uk/efo/).
+
+Traits in ClinVar may specify ontological terms for the trait name, but often not to a term present in EFO. Cross-references (xrefs) to ontological terms can help in finding a good EFO term for a trait, whether an xref is in EFO itself or an xref can be used as a starting point for searching for a term in EFO later on.
+
+Within the ClinVar records are ontology xRefs that link the trait name to a controlled vocabulary. We submit these to [Zooma](http://www.ebi.ac.uk/spot/zooma/) under the evidence handle "ClinVar_xRefs".
+
+The mappings from the ClinVar trait name to the specified ontology xrefs are parsed from the ClinVar JSON file into a tsv suitable for submitting to Zooma, excluding any traits which already have mappings in Zooma from trusted data sources (EVA, Open Targets, GWAS, Uniprot). In order to do so, execute the following command:
+
+```bash
+python bin/clinvar_jsons/traits_to_zooma_format.py -i [path_to_batch_root_folder]/clinvar/clinvar.filtered.json.gz -o [path_to_output_file]
+```
+
+Once the output file is created, the symbolic link in the EVA FTP is updated to point to the new file. The current version of this file on the FTP can be found in ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/latest/clinvar_xrefs.txt
