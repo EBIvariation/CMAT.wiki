@@ -61,7 +61,7 @@ The columns in the tsv output file are:
 * sv ID
 * Variant type (as specified by ClinVar)
 
-This output file must be sent to OpenTargets. They will fed it into their mapping pipeline, which consists of VEP and some internal custom software. The tsv file returned by OpenTargets has the columns:
+This output file must be uploaded to the [OpenTargets Google Cloud Storage](https://console.cloud.google.com/storage/browser/otar012-eva/). They will fed it into their mapping pipeline, which consists of VEP and some internal custom software. The tsv file returned by OpenTargets has the columns:
 
 * Variant (rs ID, sv ID, coordinate and alleles, or RCV)
 * na (unused)
@@ -155,7 +155,7 @@ The resulting file must be named _trait_names_to_ontology_mappings.tsv_.
 
 ## Adding novel trait names to EFO
 Traits remaining unmapped or poorly mapped can be submitted to EFO if a suitable parent term is available. Any new terms added will be picked up by Zooma in the next iteration of the trait mapping pipeline.
-Novel traits can be submitted to EFO using the [Webulous templates](https://www.ebi.ac.uk/efo/webulous/) **Add EFO disease** and **Import HP term**. Open a new google spreadsheet and connect with the server using the Webulous Add-on. 
+Novel traits can be submitted to EFO using the [Webulous templates](https://www.ebi.ac.uk/efo/webulous/) **Add EFO disease** and **Import HP term**. Open a new Google spreadsheet and connect with the server using the Webulous Add-on. 
 Open a new git issue with EFO to review and import these novel trait names e.g. [https://github.com/EBISPOT/efo/issues/223](https://github.com/EBISPOT/efo/issues/223)
 
 # Generating evidence strings
