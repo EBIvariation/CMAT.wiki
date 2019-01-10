@@ -25,10 +25,10 @@ python bin/update_clinvar_schema.py -i [path_to_batch_root_folder]/clinvar/ClinV
 
 A new Java package should have been generated in the directory _clinvar-xml-parser/src/main/java/uk/ac/ebi/eva/clinvar/model_. A Pull Request to merge this code into the main repository should be created, including a new test in _ApplicationTest.java_.
 
-Once the new model binding classes have been generated, and the java parser has been built (see [README](https://github.com/EBIvariation/eva-cttv-pipeline/blob/master/README.md#building-java-clinvar-parser)) we can transform the ClinVar XML file running the command below. Please note that if the schema version listed in the header is _clinvar_public_1.53.xsd_, then the argument must be set to 53.
+Once the new model binding classes have been generated, and the java parser has been built (see [README](https://github.com/EBIvariation/eva-cttv-pipeline/blob/master/README.md#building-java-clinvar-parser)) we can transform the ClinVar XML file running the command below.
 
 ```bash
-java -jar [path_to_parser_jar_file_containing_dependencies] -i [path_to_batch_root_folder]/clinvar/ClinVarFullRelease_[yyyy]-[mm].xml.gz -v [clinvar_schema_version] -o [path_to_batch_root_folder]/clinvar
+java -jar [path_to_parser_jar_file_containing_dependencies] -i [path_to_batch_root_folder]/clinvar/ClinVarFullRelease_[yyyy]-[mm].xml.gz -o [path_to_batch_root_folder]/clinvar
 ```
 
 A file named _clinvar.json.gz_ will be created in the output directory.
