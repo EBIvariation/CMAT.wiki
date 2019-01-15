@@ -23,7 +23,7 @@ The ClinVar XML schema version can be obtained by inspecting the XML file header
 python bin/update_clinvar_schema.py -i [path_to_batch_root_folder]/clinvar/ClinVarFullRelease_[yyyy]-[mm].xml.gz -j clinvar-xml-parser/src/main/java
 ```
 
-A new Java package should have been generated in the directory _clinvar-xml-parser/src/main/java/uk/ac/ebi/eva/clinvar/model_. A Pull Request to merge this code into the main repository should be created, including a new test in _ApplicationTest.java_.
+A new Java package should have been generated in the directory _clinvar-xml-parser/src/main/java/uk/ac/ebi/eva/clinvar/model_. A Pull Request to merge this code into the main repository should be created, updating the test data to the newer ClinVar version.
 
 Once the new model binding classes have been generated, and the java parser has been built (see [README](https://github.com/EBIvariation/eva-cttv-pipeline/blob/master/README.md#building-java-clinvar-parser)) we can transform the ClinVar XML file running the command below.
 
