@@ -118,11 +118,37 @@ The file _traits_requiring_curation.tsv_ contains the entries that require manua
   * Distance
 
 # Manual curation
-Trait mappings to be curated must be split in 3 groups:
 
-* 10 or more occurrences: We aim to have 100% coverage of these
-* 2-9 occurrences
-* 1 occurrence
+## Extract information about previous mappings
+
+At this step, mappings produced by the pipeline on the previous iteration (including automated and manual) are 
+downloaded to be used to aid the manual curation process.
+
+```bash
+# Download the latest eva_clinvar release from FTP
+wget -qO- ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/latest/eva_clinvar.txt \
+  | cut -f4-5 | sort -u > previous_mappings.tsv
+```
+
+## Create the final table for manual curation
+
+```bash
+python3 bin/trait_mapping/create_table_for_manual_curation.py \
+  --traits-for-curation traits_requiring_curation.tsv \
+  --previous-mappings previous_mappings.tsv \
+  --final-table-for-curation table_for_manual_curation.tsv
+```
+
+## Sort and export to Google Sheets
+
+Note that the number of columns in the output table is limited to 50, because only a few traits have that many mappings, and in virtually all cases these mappings are not meaningful. However, having a very large table degrades the performance of Google Sheets substantially.  
+
+```bash
+cut -f-50 table_for_manual_curation.tsv | sort -t$'\t' -k2,2rn | xclip -selection clipboard
+# The paste into Google Sheets
+```
+
+Traits with occurence ≥ 10 must have 100% coverage after the manual curation.
 
 To do this manually it helps to open an excel sheet like this one [_traits_requiring_curation_](https://docs.google.com/spreadsheets/d/1ghb7VB6AHMfYKGbIT4L894H9TsPlel7ujWLPUHkPMY4/edit#gid=1707979701) and sort the mappings by frequency. Follow the steps below for assessing the mapping quality of as many traits as possible with frequency greater than 2.
 All curated mappings should be stored in a file named _finished_mappings_curation.tsv_.
