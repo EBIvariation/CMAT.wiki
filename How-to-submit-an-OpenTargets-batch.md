@@ -196,11 +196,18 @@ VERSION=1.6.0  # substitute the version recommended by OT
 wget -q https://raw.githubusercontent.com/opentargets/json_schema/$VERSION/opentargets.json
 ```
 
+The location of `opentargets.json` is not important because it will be passed as a parameter.
+
 ## Executing
 In order to generate the evidence strings, run the following command:
 
 ```bash
-python bin/evidence_string_generation.py --out [path_to_batch_root_folder]/evidence_strings/ -e [path_to_batch_root_folder]/trait_mapping/trait_names_to_ontology_mappings.tsv -g [path_to_batch_root_folder]/gene_mapping/clinvar_[yyyy]-[mm]_coords.out -j [path_to_batch_root_folder]/clinvar/clinvar.filtered.json.gz --ot-schema opentargets.json
+python bin/evidence_string_generation.py \
+  --out [path_to_batch_root_folder]/evidence_strings/ \
+  -e [path_to_batch_root_folder]/trait_mapping/trait_names_to_ontology_mappings.tsv z
+  -g [path_to_batch_root_folder]/gene_mapping/clinvar_[yyyy]-[mm]_coords.out \
+  -j [path_to_batch_root_folder]/clinvar/clinvar.filtered.json.gz \
+  --ot-schema opentargets.json
 ```
 
 This outputs multiple files, including the file of evidence strings (evidence_strings.json) for submitting to OpenTargets and the file of trait mappings for submitting to Zooma (eva_clinvar.txt).
