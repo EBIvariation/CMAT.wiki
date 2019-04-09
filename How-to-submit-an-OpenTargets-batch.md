@@ -189,17 +189,18 @@ Open a new git issue with EFO to review and import these novel trait names e.g. 
 Evidence string generation is carried out using the `eva_cttv_pipeline` package in this repository. This package can be installed using `python setup.py install`, but if also developing the pipeline then `python setup.py develop` should be used. For more information, please see the README in the root of the repository.
 
 ## Preparing local schema
-OpenTargets have a [JSON schema](https://github.com/opentargets/json_schema) used to validate submitted data. Validation of generated evidence strings is carried out during generation.
+OpenTargets have a [JSON schema](https://github.com/opentargets/json_schema) used to validate submitted data. Validation of generated evidence strings is carried out during generation. To fetch schema, issue the following commands:
 
-The above `json_schema` repository is a sub-module of this EVA repository. The schema contains references to remote files, which can make the process a lot slower, so a copy of the schema is made with the references changed to point to the local schema files.
-
-This copying and modifying process is carried out at the beginning of the evidence string generation pipeline but it can be executed independently using the script `bin/check_for_local_schema.py`.
+```bash
+VERSION=1.6.0  # substitute the version recommended by OT
+wget -q https://raw.githubusercontent.com/opentargets/json_schema/$VERSION/opentargets.json
+```
 
 ## Executing
 In order to generate the evidence strings, run the following command:
 
 ```bash
-python bin/evidence_string_generation.py --out [path_to_batch_root_folder]/evidence_strings/ -e [path_to_batch_root_folder]/trait_mapping/trait_names_to_ontology_mappings.tsv -g [path_to_batch_root_folder]/gene_mapping/clinvar_[yyyy]-[mm]_coords.out -j [path_to_batch_root_folder]/clinvar/clinvar.filtered.json.gz
+python bin/evidence_string_generation.py --out [path_to_batch_root_folder]/evidence_strings/ -e [path_to_batch_root_folder]/trait_mapping/trait_names_to_ontology_mappings.tsv -g [path_to_batch_root_folder]/gene_mapping/clinvar_[yyyy]-[mm]_coords.out -j [path_to_batch_root_folder]/clinvar/clinvar.filtered.json.gz --ot-schema opentargets.json
 ```
 
 This outputs multiple files, including the file of evidence strings (evidence_strings.json) for submitting to OpenTargets and the file of trait mappings for submitting to Zooma (eva_clinvar.txt).
