@@ -136,7 +136,7 @@ wget -qO- ftp://ftp.ebi.ac.uk/pub/databases/eva/ClinVar/latest/eva_clinvar.txt \
 python3 bin/trait_mapping/create_table_for_manual_curation.py \
   --traits-for-curation traits_requiring_curation.tsv \
   --previous-mappings previous_mappings.tsv \
-  --final-table-for-curation table_for_manual_curation.tsv
+  --output table_for_manual_curation.tsv
 ```
 
 ## Sort and export to Google Sheets
